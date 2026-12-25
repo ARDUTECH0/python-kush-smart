@@ -47,7 +47,9 @@ class Pairing:
 
         They are handed out only once. Raises PairingExpired when it is too late.
         """
-        data = await _request(self._session, "GET", "/ha/pair/poll", id=self._id)
+        data = await _request(
+            self._session, "GET", "/ha/pair/poll", id=self._id, tls="1"
+        )
         match data.get("status"):
             case "linked":
                 return Credentials(

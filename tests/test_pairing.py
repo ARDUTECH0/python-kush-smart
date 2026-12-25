@@ -23,7 +23,7 @@ async def answers(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[list[Any]]:
     answers: list[Any] = []
 
     async def poll(request: web.Request) -> web.Response:
-        assert request.query["id"] == "7"
+        assert dict(request.query) == {"id": "7", "tls": "1"}
         return web.json_response(answers.pop(0))
 
     async def new(_: web.Request) -> web.Response:
