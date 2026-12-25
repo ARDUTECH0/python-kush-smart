@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kush-smart"
+version = "0.1.0"
+description = "Asynchronous client for KUSH SMART home devices"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+authors = [{ name = "KUSH SMART" }]
+keywords = ["kush smart", "smart home", "home automation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Home Automation",
+    "Typing :: Typed",
+]
+dependencies = ["aiohttp>=3.11", "aiomqtt>=2.5"]
+
+[project.urls]
+Homepage = "https://kushsmart.space"
+Source = "https://github.com/ARDUTECH0/python-kush-smart"
+Issues = "https://github.com/ARDUTECH0/python-kush-smart/issues"
+
+[dependency-groups]
+dev = ["amqtt>=0.11", "mypy>=1.15", "pytest>=8.3", "pytest-asyncio>=0.25", "pytest-cov>=6", "ruff>=0.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kush_smart"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff.lint]
+select = ["B", "D", "E", "F", "I", "RUF", "SIM", "UP", "W"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
